@@ -8,7 +8,7 @@ December 14, 2026
 
 The independent security reviewer reproduced all nine passing cases and approved the local core. Earlier findings on project-scoped security administration, simulator visibility and repeated project/design writes were corrected and retested.
 
-Both TypeScript checks and optimized Next.js builds passed. See the [test output](evidence/automated-tests.txt), [typecheck output](evidence/typecheck.txt) and [build output](evidence/build.txt). The GitHub Actions workflow is configured in source and has not been run through a remote repository.
+Both TypeScript checks and optimized Next.js builds passed. See the [test output](evidence/automated-tests.txt), [typecheck output](evidence/typecheck.txt) and [build output](evidence/build.txt). The [first GitHub Actions run](https://github.com/graduationproject2024/Saudi_neon_platform/actions/runs/49300675718) also passed installation, TypeScript, automated tests, optimized builds and the two-application Chromium journey on a remote Ubuntu runner.
 
 ## Browser verification
 
