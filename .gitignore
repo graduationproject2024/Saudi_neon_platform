@@ -6,3 +6,6 @@ node_modules/
 .kitchen/factory-control/
 playwright-report/
 test-results/
+.next/
+*.tsbuildinfo
+local-data/

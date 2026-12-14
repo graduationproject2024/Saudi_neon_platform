@@ -1,0 +1,27 @@
+{
+  "name": "saudi-neon-sfms",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "gateway": "node services/gateway.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "npm --prefix apps/factory run build && npm --prefix apps/access-control run build",
+    "typecheck": "npm --prefix apps/factory run typecheck && npm --prefix apps/access-control run typecheck",
+    "dev:factory": "npm --prefix apps/factory run dev",
+    "dev:access": "npm --prefix apps/access-control run dev"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.9.3"
+  }
+}
