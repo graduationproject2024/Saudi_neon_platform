@@ -1,0 +1,5 @@
+# Local Chromium verification
+
+Start the gateway with a fresh scratch database in local mode and run both development apps on their default loopback ports. Set `SFMS_SANDBOX_CREDENTIALS` to the gateway-generated synthetic account JSON file, `SFMS_REVIEW_CHROME` to the local Chrome or Chromium executable, and `SFMS_BROWSER_ARTIFACTS` to a writable scratch directory. From the repository root, run `node packages/web/testing/browser-check.mjs`. Use Node 24 and a Chrome installation that permits headless operation and loopback DevTools connections.
+
+The check signing into both apps creates a synthetic project, verifies RFQ evidence gating, validates membership administration and the resulting audit, and confirms separate browser sessions. Its assertions cover 1440-pixel desktop and 390-pixel mobile emulation, English LTR, Arabic RTL, horizontal overflow, visible form labels, and project code isolation. It writes captures of synthetic data to the requested scratch directory. The run does not use live accounts or a production backend.

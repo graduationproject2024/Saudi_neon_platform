@@ -1,0 +1,11 @@
+{
+  "name": "@sfms/access-control",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 4111",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 4111",
+    "typecheck": "tsc --noEmit"
+  }
+}
