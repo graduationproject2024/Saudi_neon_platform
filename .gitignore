@@ -1,0 +1,8 @@
+node_modules/
+*.sqlite*
+.env
+.env.*
+!.env.example
+.kitchen/factory-control/
+playwright-report/
+test-results/
