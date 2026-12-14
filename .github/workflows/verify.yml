@@ -1,0 +1,43 @@
+name: Verify SFMS
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: git log -1 --check --format=short
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Verify both applications with local Chromium
+        env:
+          SFMS_SECURE_COOKIES: 'false'
+        shell: bash
+        run: |
+          runtime="$(mktemp -d)"
+          export SFMS_LOCAL_PATH="$runtime/postgres"
+          export SFMS_SANDBOX_CREDENTIALS="$runtime/accounts.json"
+          export SFMS_BROWSER_ARTIFACTS="$runtime/browser"
+          export SFMS_REVIEW_CHROME="$(command -v google-chrome || command -v chromium)"
+          npm run gateway -- --local > "$runtime/gateway.log" 2>&1 &
+          gateway_pid=$!
+          npm --prefix apps/factory run start > "$runtime/factory.log" 2>&1 &
+          factory_pid=$!
+          npm --prefix apps/access-control run start > "$runtime/access.log" 2>&1 &
+          access_pid=$!
+          trap 'kill "$gateway_pid" "$factory_pid" "$access_pid" 2>/dev/null || true' EXIT
+          curl -fsS --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:4100/health > /dev/null
+          curl -fsS --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:4110/ > /dev/null
+          curl -fsS --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:4111/ > /dev/null
+          node packages/web/testing/browser-check.mjs

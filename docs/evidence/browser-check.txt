@@ -1,0 +1,11 @@
+Browser: HeadlessChrome/159.0.0.0
+Factory desktop Arabic viewport=1440 scroll=1425 main=1185
+Factory desktop English viewport=1440 scroll=1425 main=1185
+Factory created a project and advanced a product after RFQ evidence; missing RFQ was rejected.
+Factory product mobile Arabic viewport=390 scroll=390 main=390
+Factory register mobile Arabic viewport=390 scroll=390 main=390
+Access center mobile Arabic viewport=390 scroll=390 main=390
+Access center mobile English viewport=390 scroll=390 main=390
+Access center desktop English viewport=1440 scroll=1440 main=1200
+Access control denied sales login, verified security login, and cleared the simulator decision on revocation. A fresh simulation denied access, and both membership changes appeared in the audit.
+Signing out of the access center left the protected factory session active.

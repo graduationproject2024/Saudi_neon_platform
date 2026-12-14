@@ -1,0 +1,309 @@
+{
+  "tasks": [
+    {
+      "id": "CORE",
+      "objective": "Implement and verify the local PostgreSQL identity and transactional RFQ and design foundation",
+      "department": "domain",
+      "category": "implementation",
+      "risk": "high",
+      "dependencies": [],
+      "ownedFiles": [
+        "services",
+        "supabase/migrations/20261214000001_core.sql",
+        "supabase/seed",
+        "tests/core.test.mjs",
+        "tests/http.test.mjs",
+        "tests/persistence.test.mjs"
+      ],
+      "requiredSkills": [
+        "kitchen-build"
+      ],
+      "acceptance": [
+        {
+          "id": "id-integrity",
+          "description": "Project/child identifiers are unique and exact replay is stable."
+        },
+        {
+          "id": "security",
+          "description": "Permissions, scope, denial, expiry, audit isolation and review separation are verified."
+        },
+        {
+          "id": "workflow",
+          "description": "RFQ and current design revision gates reject missing evidence and preserve outbox atomicity."
+        }
+      ],
+      "requiredEvidence": [
+        "test"
+      ]
+    },
+    {
+      "id": "WEB",
+      "objective": "Deliver and verify the two bilingual private web entry points",
+      "department": "frontend",
+      "category": "visual",
+      "risk": "medium",
+      "dependencies": [
+        "CORE"
+      ],
+      "ownedFiles": [
+        "apps",
+        "packages/web"
+      ],
+      "requiredSkills": [
+        "kitchen-build"
+      ],
+      "acceptance": [
+        {
+          "id": "factory",
+          "description": "Factory flows use authorized real data and persist changes."
+        },
+        {
+          "id": "access",
+          "description": "Access Center uses an isolated session, real policy simulation and membership changes."
+        },
+        {
+          "id": "locale",
+          "description": "Both apps pass desktop Arabic RTL and mobile English LTR checks."
+        }
+      ],
+      "requiredEvidence": [
+        "build",
+        "browser",
+        "mobile"
+      ]
+    },
+    {
+      "id": "AUTH",
+      "objective": "Integrate managed identity, MFA enrollment and verification, and private cloud document storage",
+      "department": "security",
+      "category": "implementation",
+      "risk": "high",
+      "dependencies": [
+        "CORE"
+      ],
+      "ownedFiles": [
+        "supabase/storage",
+        "packages/authentication"
+      ],
+      "requiredSkills": [
+        "kitchen-build"
+      ],
+      "acceptance": [
+        {
+          "id": "mfa",
+          "description": "An administrator completes managed AAL2 and privileged revocation is tested."
+        },
+        {
+          "id": "private-storage",
+          "description": "File versions, signed downloads, private access and interrupted mobile upload pass staging verification."
+        }
+      ],
+      "requiredEvidence": [
+        "integration",
+        "security"
+      ]
+    },
+    {
+      "id": "SALES",
+      "objective": "Connect corporate mailbox, extraction review, Excel, BOQ and controlled manual quotation pricing",
+      "department": "sales",
+      "category": "implementation",
+      "risk": "high",
+      "dependencies": [
+        "AUTH"
+      ],
+      "ownedFiles": [
+        "workers/email",
+        "workers/ai",
+        "packages/sales"
+      ],
+      "requiredSkills": [
+        "kitchen-build"
+      ],
+      "acceptance": [
+        {
+          "id": "sales-review",
+          "description": "Duplicate mail is idempotent and uncertain extraction requires operator review."
+        },
+        {
+          "id": "quotation",
+          "description": "Approved quotation snapshots preserve input prices and require management and customer acceptance."
+        }
+      ],
+      "requiredEvidence": [
+        "integration",
+        "test"
+      ]
+    },
+    {
+      "id": "ENGINEERING",
+      "objective": "Implement sample evidence and approval, Approval to Start, controlled drawings, BOM and Work Orders",
+      "department": "engineering",
+      "category": "implementation",
+      "risk": "medium",
+      "dependencies": [
+        "SALES"
+      ],
+      "ownedFiles": [
+        "packages/engineering"
+      ],
+      "requiredSkills": [
+        "kitchen-build"
+      ],
+      "acceptance": [
+        {
+          "id": "release",
+          "description": "Independent authorized approval, exact revision, required sample photos and atomic release are enforced."
+        }
+      ],
+      "requiredEvidence": [
+        "integration",
+        "test"
+      ]
+    },
+    {
+      "id": "MANUFACTURING",
+      "objective": "Implement materials, manual supplier pricing, partial readiness, manufacturing routing, machine records and QR travelers",
+      "department": "manufacturing",
+      "category": "implementation",
+      "risk": "medium",
+      "dependencies": [
+        "ENGINEERING"
+      ],
+      "ownedFiles": [
+        "packages/manufacturing"
+      ],
+      "requiredSkills": [
+        "kitchen-build"
+      ],
+      "acceptance": [
+        {
+          "id": "allocation",
+          "description": "No over-allocation and only authorized production starts with approved allocations."
+        },
+        {
+          "id": "traveler",
+          "description": "Product traceability includes department handovers and route evidence."
+        }
+      ],
+      "requiredEvidence": [
+        "integration",
+        "test"
+      ]
+    },
+    {
+      "id": "QUALITY",
+      "objective": "Implement inspection, NCR, rework, packaging, delivery, installation and handover",
+      "department": "quality",
+      "category": "implementation",
+      "risk": "medium",
+      "dependencies": [
+        "MANUFACTURING"
+      ],
+      "ownedFiles": [
+        "packages/quality"
+      ],
+      "requiredSkills": [
+        "kitchen-build"
+      ],
+      "acceptance": [
+        {
+          "id": "rework",
+          "description": "Independent per-product quality, NCR recovery and evidence-driven packaging and installation pass."
+        }
+      ],
+      "requiredEvidence": [
+        "integration",
+        "test"
+      ]
+    },
+    {
+      "id": "FINANCE",
+      "objective": "Implement finance segregation, invoice approval, accounting response and closure",
+      "department": "finance",
+      "category": "implementation",
+      "risk": "high",
+      "dependencies": [
+        "QUALITY"
+      ],
+      "ownedFiles": [
+        "packages/finance",
+        "workers/accounting"
+      ],
+      "requiredSkills": [
+        "kitchen-build"
+      ],
+      "acceptance": [
+        {
+          "id": "closure",
+          "description": "Exact approved financial records and verified accounting acknowledgement are required for closure."
+        }
+      ],
+      "requiredEvidence": [
+        "integration",
+        "security"
+      ]
+    },
+    {
+      "id": "SERVICES",
+      "objective": "Implement remaining approval center, notification workers, Copilot, analytics and exports",
+      "department": "automation",
+      "category": "implementation",
+      "risk": "medium",
+      "dependencies": [
+        "FINANCE"
+      ],
+      "ownedFiles": [
+        "packages/reporting",
+        "packages/notifications",
+        "packages/copilot"
+      ],
+      "requiredSkills": [
+        "kitchen-build"
+      ],
+      "acceptance": [
+        {
+          "id": "visibility",
+          "description": "Every search, report, notification, export and AI retrieval enforces the same scoped data permissions."
+        }
+      ],
+      "requiredEvidence": [
+        "integration",
+        "security"
+      ]
+    },
+    {
+      "id": "RELEASE",
+      "objective": "Verify approved staging, operational acceptance, backup recovery and production authorization",
+      "department": "release",
+      "category": "implementation",
+      "risk": "high",
+      "dependencies": [
+        "WEB",
+        "SERVICES"
+      ],
+      "ownedFiles": [
+        "docs/HANDOVER.md"
+      ],
+      "requiredSkills": [
+        "kitchen-build"
+      ],
+      "acceptance": [
+        {
+          "id": "acceptance",
+          "description": "Complete factory scenario and private integrations pass with stakeholder acceptance."
+        },
+        {
+          "id": "operations",
+          "description": "Recovery, rollback, real devices and monitored operation are verified."
+        }
+      ],
+      "requiredEvidence": [
+        "integration",
+        "security",
+        "recovery",
+        "acceptance"
+      ]
+    }
+  ]
+}

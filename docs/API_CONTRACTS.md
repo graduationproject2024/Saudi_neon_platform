@@ -1,0 +1,3 @@
+# Api contracts
+
+Factory and Access sign in independently through the shared gateway. Each protected web request uses a platform-bound opaque session. In Supabase mode the gateway forwards only the authenticated user's JWT to PostgreSQL RPCs. `GET /factory` and `GET /access` fetch scoped snapshots. Product evidence and transitions are validated by PostgreSQL RPCs. Transition requests supply an expected version and UUID idempotency key. Project creation and design submission also require an idempotency key. Membership changes and simulation are restricted to the Access Center. The simulator checks the selected authorization context and does not run workflow preconditions.

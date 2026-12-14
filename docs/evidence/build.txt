@@ -1,0 +1,54 @@
+
+> saudi-neon-sfms@0.1.0 build
+> npm --prefix apps/factory run build && npm --prefix apps/access-control run build
+
+
+> @sfms/factory@0.1.0 build
+> next build
+
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.ts took 179ms
+- Experiments (use with caution):
+  ⨯ agentUpgrade
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 801ms
+  Running TypeScript ...
+  Finished TypeScript in 3.0s ...
+  Collecting page data using 5 workers ...
+  Generating static pages using 5 workers (0/3) ...
+✓ Generating static pages using 5 workers (3/3) in 190ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+└ ƒ /product/[id]
+
+
+ƒ  (Dynamic)  server-rendered on demand
+
+
+> @sfms/access-control@0.1.0 build
+> next build
+
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.ts took 182ms
+- Experiments (use with caution):
+  ⨯ agentUpgrade
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 682ms
+  Running TypeScript ...
+  Finished TypeScript in 3.0s ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/3) ...
+✓ Generating static pages using 4 workers (3/3) in 215ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+└ ƒ /_not-found
+
+
+ƒ  (Dynamic)  server-rendered on demand

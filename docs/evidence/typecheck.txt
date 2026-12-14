@@ -1,0 +1,11 @@
+
+> saudi-neon-sfms@0.1.0 typecheck
+> npm --prefix apps/factory run typecheck && npm --prefix apps/access-control run typecheck
+
+
+> @sfms/factory@0.1.0 typecheck
+> tsc --noEmit
+
+
+> @sfms/access-control@0.1.0 typecheck
+> tsc --noEmit

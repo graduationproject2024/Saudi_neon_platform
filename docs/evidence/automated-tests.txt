@@ -1,0 +1,21 @@
+
+> saudi-neon-sfms@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ official stages remain ordered and security administration cannot access factory operations (4603.4407ms)
+✔ project IDs are unique across competing creates and direct SQL reads obey project RLS (175.9457ms)
+✔ membership, explicit deny, expiry and ancestry use the same decision as live reads (63.9979ms)
+✔ authorized membership revocation takes effect on the next read and is audited once (38.93ms)
+✔ RFQ and exact independently reviewed design advance a single product atomically (141.7159ms)
+✔ blocking issues, competing starts and failed outbox writes never leave partial workflow state (34.7239ms)
+✔ platform-bound sessions deny cross-entry access and logout clears the token (4792.3174ms)
+✔ API validates idempotency keys and persists authorized RFQ across fresh reads (146.6851ms)
+✔ embedded PostgreSQL reopens persisted state and rejects a mismatched migration fingerprint (7639.095ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7968.5015

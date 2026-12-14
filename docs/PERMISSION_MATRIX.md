@@ -1,0 +1,3 @@
+# Permission matrix
+
+Operational product access requires project membership and a matching action/category permission. An applicable deny overrides permits, and expired rules are ignored. Factory roles are separate from the Security Administrator role. Access administration requires AAL2. The security role authorizes project-scoped membership management, simulation and security audit metadata. It does not create an operational membership. The simulator reports policy entitlement for a selected context. Actual commands also check state, evidence, prior work and separation of duties. Financial and analytics access remain separate future policy and data paths.
